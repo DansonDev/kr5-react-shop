@@ -68,7 +68,7 @@ function OrderPage() {
 
   return (
     <section className="order-page" aria-labelledby="order-title">
-      <h2 id="order-title">Заявка на консультацию</h2>
+      <h1 id="order-title">Заявка на консультацию</h1>
       <p>Данные сохраняются как черновик в браузере.</p>
       <form className="order-form" onSubmit={handleSubmit} noValidate>
         <FormField
