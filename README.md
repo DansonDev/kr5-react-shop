@@ -6,6 +6,8 @@
 
 [Открыть React-магазин на GitHub Pages](https://dansondev.github.io/kr5-react-shop/).
 
+[Версия до доработки](https://dansondev.github.io/kr5-react-shop/before/) собрана из коммита `bbd27d6`. Для сравнения на главных страницах есть ссылки между версиями.
+
 ## Запуск в VS Code
 
 Откройте папку проекта и выполните команды во встроенном терминале.

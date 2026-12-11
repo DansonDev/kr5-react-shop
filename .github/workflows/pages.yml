@@ -28,18 +28,34 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build -- --base /kr5-react-shop/
+      - name: Build the previous version
+        run: |
+          git fetch --depth=1 origin tag pages-before-redesign
+          archive="$(mktemp -d)"
+          git archive pages-before-redesign | tar -xf - -C "$archive"
+          if cmp -s package-lock.json "$archive/package-lock.json"; then
+            ln -s "$PWD/node_modules" "$archive/node_modules"
+          else
+            npm --prefix "$archive" ci
+          fi
+          sed -i 's/kr5-react-shop-cart/kr5-react-shop-before-cart/g' "$archive/src/App.jsx"
+          sed -i 's/kr5-react-shop-order-draft/kr5-react-shop-before-order-draft/g' "$archive/src/pages/OrderPage.jsx"
+          sed -i '/<Button component={Link}/a\        <Button href="../">Обновлённая версия</Button>' "$archive/src/pages/HomePage.jsx"
+          npm --prefix "$archive" run build -- --base /kr5-react-shop/before/ --outDir "$PWD/dist/before"
       - name: Prepare SPA routes for direct links
         run: |
           node --input-type=module <<'JS'
           import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 
-          const products = JSON.parse(readFileSync('dist/products.json', 'utf8'));
-          const routes = ['catalog', 'order', 'cart', ...products.map((product) => 'catalog/' + product.id)];
+          for (const root of ['dist', 'dist/before']) {
+            const products = JSON.parse(readFileSync(root + '/products.json', 'utf8'));
+            const routes = ['catalog', 'catalog/999', 'order', 'cart', ...products.map((product) => 'catalog/' + product.id)];
 
-          for (const route of routes) {
-            const directory = 'dist/' + route;
-            mkdirSync(directory, { recursive: true });
-            copyFileSync('dist/index.html', directory + '/index.html');
+            for (const route of routes) {
+              const directory = root + '/' + route;
+              mkdirSync(directory, { recursive: true });
+              copyFileSync(root + '/index.html', directory + '/index.html');
+            }
           }
 
           copyFileSync('dist/index.html', 'dist/404.html');

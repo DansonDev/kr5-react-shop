@@ -19,6 +19,7 @@ function HomePage() {
         <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>Техника для дома и кухни</Typography>
         <Typography color="text.secondary">Кофемашины, чайники, наушники и портативные колонки.</Typography>
         <Button component={Link} to="/catalog" variant="contained">Перейти в каталог</Button>
+        <Button href={import.meta.env.BASE_URL + 'before/'}>Версия до доработки</Button>
       </Stack>
       <Box
         component="img"
