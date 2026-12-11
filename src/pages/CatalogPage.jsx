@@ -37,7 +37,7 @@ function CatalogPage() {
 
   return (
     <section aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Каталог товаров</h2>
+      <h1 id="catalog-title">Каталог товаров</h1>
       <p>Найдено товаров: <strong>{visibleProducts.length}</strong></p>
       <p>Добавлено товаров: <strong>{addedCount}</strong></p>
       <CatalogControls
