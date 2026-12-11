@@ -11,7 +11,12 @@ async function requestJson(url, options = {}) {
 }
 
 export async function getProducts(options = {}) {
-  return requestJson(productsUrl, options);
+  const products = await requestJson(productsUrl, options);
+  if (!Array.isArray(products)) {
+    throw new Error('В ответе нет списка товаров.');
+  }
+
+  return products;
 }
 
 export async function getProductById(productId, options = {}) {

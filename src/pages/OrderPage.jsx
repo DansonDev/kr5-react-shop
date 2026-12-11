@@ -1,49 +1,58 @@
 import { useEffect, useState } from 'react';
-import { Alert, Button, Paper, Stack, Typography } from '@mui/material';
+import {
+  Alert, Button, Checkbox, FormControl, FormControlLabel, FormHelperText, Paper, Stack, Typography
+} from '@mui/material';
+import { useSearchParams } from 'react-router-dom';
 import FormField from '../components/FormField.jsx';
 import { validateOrderForm } from '../utils/formValidation.js';
 
 const draftKey = 'kr5-react-shop-order-draft';
-const emptyForm = { name: '', email: '', phone: '', comment: '' };
+const emptyForm = { name: '', email: '', phone: '', topic: '', comment: '', agreed: false };
 
-function readDraft() {
+function readDraft(topic) {
   try {
     const savedDraft = JSON.parse(localStorage.getItem(draftKey));
     const draft = { ...emptyForm };
 
     for (const field of Object.keys(emptyForm)) {
-      if (typeof savedDraft?.[field] === 'string') {
+      if (typeof savedDraft?.[field] === typeof emptyForm[field]) {
         draft[field] = savedDraft[field];
       }
     }
 
+    if (topic && savedDraft?.sourceTopic !== topic) {
+      draft.topic = topic;
+    }
+
     return draft;
   } catch {
-    return emptyForm;
+    return { ...emptyForm, topic };
   }
 }
 
 function OrderPage() {
-  const [formData, setFormData] = useState(readDraft);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const topic = searchParams.get('topic') || '';
+  const [formData, setFormData] = useState(() => readDraft(topic));
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [message, setMessage] = useState('');
   const errors = isSubmitted ? validateOrderForm(formData) : {};
 
   useEffect(() => {
     try {
-      if (Object.values(formData).some((value) => value !== '')) {
-        localStorage.setItem(draftKey, JSON.stringify(formData));
+      if (Object.values(formData).some(Boolean)) {
+        localStorage.setItem(draftKey, JSON.stringify({ ...formData, sourceTopic: topic }));
       } else {
         localStorage.removeItem(draftKey);
       }
     } catch {
       console.warn('Не удалось сохранить черновик.');
     }
-  }, [formData]);
+  }, [formData, topic]);
 
   function handleFieldChange(event) {
-    const { name, value } = event.target;
-    setFormData((previousForm) => ({ ...previousForm, [name]: value }));
+    const { name, value, type, checked } = event.target;
+    setFormData((previousForm) => ({ ...previousForm, [name]: type === 'checkbox' ? checked : value }));
     setMessage('');
   }
 
@@ -51,6 +60,9 @@ function OrderPage() {
     setFormData(emptyForm);
     setIsSubmitted(false);
     setMessage('');
+    if (searchParams.has('topic')) {
+      setSearchParams({}, { replace: true });
+    }
   }
 
   function handleSubmit(event) {
@@ -80,6 +92,7 @@ function OrderPage() {
             error={errors.name}
             onChange={handleFieldChange}
             placeholder="Введите имя"
+            required
           />
           <FormField
             label="E-mail"
@@ -89,6 +102,7 @@ function OrderPage() {
             error={errors.email}
             onChange={handleFieldChange}
             placeholder="example@mail.ru"
+            required
           />
           <FormField
             label="Телефон"
@@ -98,6 +112,15 @@ function OrderPage() {
             error={errors.phone}
             onChange={handleFieldChange}
             placeholder="+7 999 000-00-00"
+            required
+          />
+          <FormField
+            label="Товар или тема заявки"
+            name="topic"
+            value={formData.topic}
+            error={errors.topic}
+            onChange={handleFieldChange}
+            required
           />
           <FormField
             label="Комментарий"
@@ -108,6 +131,26 @@ function OrderPage() {
             placeholder="Кратко опишите задачу"
             multiline
           />
+          <FormControl error={Boolean(errors.agreed)}>
+            <FormControlLabel
+              label="Согласен на обработку данных заявки"
+              control={
+                <Checkbox
+                  name="agreed"
+                  checked={formData.agreed}
+                  onChange={handleFieldChange}
+                  required
+                  slotProps={{
+                    input: {
+                      'aria-invalid': Boolean(errors.agreed),
+                      'aria-describedby': errors.agreed ? 'order-agreed-error' : undefined
+                    }
+                  }}
+                />
+              }
+            />
+            {errors.agreed && <FormHelperText id="order-agreed-error">{errors.agreed}</FormHelperText>}
+          </FormControl>
           <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <Button type="submit" variant="contained">Отправить заявку</Button>
             <Button type="button" variant="outlined" onClick={clearDraft}>Очистить черновик</Button>

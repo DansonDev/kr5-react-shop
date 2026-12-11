@@ -9,7 +9,7 @@ const menu = [
   { to: '/cart', text: 'Корзина' }
 ];
 
-function Header() {
+function Header({ addedCount }) {
   return (
     <AppBar position="static" component="header">
       <Toolbar sx={{ gap: 1, flexWrap: 'wrap', py: 1 }}>
@@ -30,7 +30,7 @@ function Header() {
                 '&.Mui-focusVisible': { outline: '2px solid currentColor', outlineOffset: '-2px' }
               }}
             >
-              {text}
+              {text}{to === '/cart' && addedCount > 0 ? ' (' + addedCount + ')' : ''}
             </Button>
           ))}
         </Box>

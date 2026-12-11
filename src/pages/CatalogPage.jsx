@@ -5,18 +5,7 @@ import ProductList from '../components/ProductList.jsx';
 import { getProducts } from '../api/productsApi.js';
 import { getPreparedProducts } from '../utils/productUtils.js';
 
-const countKey = 'kr5-react-shop-added-count';
-
-function readAddedCount() {
-  try {
-    const count = Number(localStorage.getItem(countKey));
-    return Number.isSafeInteger(count) && count >= 0 ? count : 0;
-  } catch {
-    return 0;
-  }
-}
-
-function CatalogPage() {
+function CatalogPage({ addedCount, onAddToCart }) {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
@@ -25,16 +14,7 @@ function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortType, setSortType] = useState('default');
-  const [addedCount, setAddedCount] = useState(readAddedCount);
   const visibleProducts = getPreparedProducts(products, searchQuery, selectedCategory, sortType);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(countKey, String(addedCount));
-    } catch {
-      console.warn('Не удалось сохранить счётчик товаров.');
-    }
-  }, [addedCount]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -66,8 +46,7 @@ function CatalogPage() {
   }
 
   function handleAddToCart(product) {
-    setAddedCount((count) => count + 1);
-    console.info('Добавлен товар:', product.title);
+    onAddToCart(product);
     setNotice('Добавлен товар: ' + product.title);
   }
 

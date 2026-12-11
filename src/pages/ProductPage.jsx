@@ -87,7 +87,16 @@ function ProductDetails({ productId }) {
           label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
           color={product.isAvailable ? 'success' : 'default'}
         />
-        <Button component={Link} to="/catalog" variant="outlined">Вернуться в каталог</Button>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Button
+            component={Link}
+            to={'/order?topic=' + encodeURIComponent(product.title)}
+            variant="contained"
+          >
+            Оставить заявку
+          </Button>
+          <Button component={Link} to="/catalog" variant="outlined">Вернуться в каталог</Button>
+        </Stack>
       </Stack>
     </Paper>
   );
