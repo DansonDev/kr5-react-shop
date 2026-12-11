@@ -1,4 +1,4 @@
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   const price = product.price.toLocaleString('ru-RU');
 
   return (
@@ -18,6 +18,14 @@ function ProductCard({ product }) {
         <p className={product.isAvailable ? 'in-stock' : 'out-of-stock'}>
           {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
         </p>
+        <button
+          type="button"
+          className="product-card__button"
+          disabled={!product.isAvailable}
+          onClick={() => onAddToCart(product)}
+        >
+          {product.isAvailable ? 'Добавить' : 'Недоступно'}
+        </button>
       </div>
     </article>
   );

@@ -1,14 +1,13 @@
 import './App.css';
 import Header from './components/Header.jsx';
-import ProductList from './components/ProductList.jsx';
-import { products } from './data/products.js';
+import CatalogPage from './pages/CatalogPage.jsx';
 
 function App() {
   return (
     <>
       <Header />
       <main className="app-main">
-        <ProductList products={products} />
+        <CatalogPage />
       </main>
     </>
   );
