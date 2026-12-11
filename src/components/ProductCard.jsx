@@ -1,36 +1,56 @@
+import { Button, Card, CardActions, CardContent, CardMedia, Chip, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+
+const categoryNames = { kitchen: 'Кухня', home: 'Дом', electronics: 'Электроника' };
 
 function ProductCard({ product, onAddToCart }) {
   const price = product.price.toLocaleString('ru-RU');
 
   return (
-    <article className="product-card">
+    <Card component="article" sx={{ display: 'flex', flexDirection: 'column' }}>
       {product.image && (
-        <img
-          className="product-card__image"
-          src={import.meta.env.BASE_URL + product.image}
+        <CardMedia
+          component="img"
+          height="160"
+          image={import.meta.env.BASE_URL + product.image}
           alt={product.title}
         />
       )}
-      <div className="product-card__body">
-        <h3><Link to={'/catalog/' + product.id}>{product.title}</Link></h3>
-        <p>{product.description}</p>
-        <p className="product-card__price">{price} руб.</p>
-        <p>Рейтинг: {product.rating}</p>
-        <p className={product.isAvailable ? 'in-stock' : 'out-of-stock'}>
-          {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
-        </p>
-        <p><Link to={'/catalog/' + product.id}>Подробнее</Link></p>
-        <button
+      <CardContent sx={{ flexGrow: 1 }}>
+        <Typography variant="h6" component="h2" gutterBottom>{product.title}</Typography>
+        <Typography color="text.secondary">{product.description}</Typography>
+        <Typography variant="h6" component="p" sx={{ my: 1 }}>{price} руб.</Typography>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Chip label={categoryNames[product.category]} size="small" variant="outlined" />
+          <Chip
+            label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
+            color={product.isAvailable ? 'success' : 'default'}
+            size="small"
+          />
+          <Chip label={'Рейтинг ' + product.rating} size="small" color="secondary" variant="outlined" />
+        </Stack>
+      </CardContent>
+      <CardActions sx={{ flexWrap: 'wrap', gap: 1, p: 2 }} disableSpacing>
+        <Button
+          component={Link}
+          to={'/catalog/' + product.id}
+          aria-label={'Подробнее о товаре «' + product.title + '»'}
+          size="small"
+          variant="outlined"
+        >
+          Подробнее
+        </Button>
+        <Button
           type="button"
-          className="product-card__button"
+          size="small"
+          variant="contained"
           disabled={!product.isAvailable}
           onClick={() => onAddToCart(product)}
         >
           {product.isAvailable ? 'Добавить' : 'Недоступно'}
-        </button>
-      </div>
-    </article>
+        </Button>
+      </CardActions>
+    </Card>
   );
 }
 

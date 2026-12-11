@@ -1,18 +1,41 @@
+import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { NavLink } from 'react-router-dom';
+
+const menu = [
+  { to: '/', text: 'Главная' },
+  { to: '/catalog', text: 'Каталог' },
+  { to: '/order', text: 'Заявка' },
+  { to: '/cart', text: 'Корзина' }
+];
 
 function Header() {
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <p className="site-header__brand">React Shop</p>
-        <nav className="site-nav" aria-label="Основная навигация">
-          <NavLink to="/" end>Главная</NavLink>
-          <NavLink to="/catalog">Каталог</NavLink>
-          <NavLink to="/order">Заявка</NavLink>
-          <NavLink to="/cart">Корзина</NavLink>
-        </nav>
-      </div>
-    </header>
+    <AppBar position="static" component="header">
+      <Toolbar sx={{ gap: 1, flexWrap: 'wrap', py: 1 }}>
+        <Typography variant="h6" component="p" sx={{ flexGrow: 1 }}>
+          React Shop
+        </Typography>
+        <Box component="nav" aria-label="Основная навигация" sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+          {menu.map(({ to, text }) => (
+            <Button
+              key={to}
+              component={NavLink}
+              to={to}
+              end={to === '/'}
+              color="inherit"
+              startIcon={to === '/cart' ? <ShoppingCartIcon /> : undefined}
+              sx={{
+                '&.active': { color: 'primary.main', backgroundColor: 'common.white' },
+                '&.Mui-focusVisible': { outline: '2px solid currentColor', outlineOffset: '-2px' }
+              }}
+            >
+              {text}
+            </Button>
+          ))}
+        </Box>
+      </Toolbar>
+    </AppBar>
   );
 }
 
