@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Alert, Button, CircularProgress, Snackbar, Stack, Typography } from '@mui/material';
 import CatalogControls from '../components/CatalogControls.jsx';
 import ProductList from '../components/ProductList.jsx';
 import { getProducts } from '../api/productsApi.js';
@@ -19,6 +20,7 @@ function CatalogPage() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -66,29 +68,35 @@ function CatalogPage() {
   function handleAddToCart(product) {
     setAddedCount((count) => count + 1);
     console.info('Добавлен товар:', product.title);
+    setNotice('Добавлен товар: ' + product.title);
   }
 
   if (isLoading) {
-    return <p role="status">Загрузка товаров…</p>;
+    return (
+      <Stack direction="row" spacing={2} alignItems="center" role="status">
+        <CircularProgress size={24} aria-label="Загрузка товаров" />
+        <Typography>Загрузка товаров…</Typography>
+      </Stack>
+    );
   }
 
   if (error) {
     return (
-      <section>
-        <h1>Каталог товаров</h1>
-        <p role="alert">{error}</p>
-        <button type="button" className="product-card__button" onClick={handleRetry}>
-          Повторить загрузку
-        </button>
-      </section>
+      <Stack component="section" spacing={2} alignItems="flex-start">
+        <Typography variant="h4" component="h1">Каталог товаров</Typography>
+        <Alert severity="error">{error}</Alert>
+        <Button variant="contained" onClick={handleRetry}>Повторить загрузку</Button>
+      </Stack>
     );
   }
 
   return (
-    <section aria-labelledby="catalog-title">
-      <h1 id="catalog-title">Каталог товаров</h1>
-      <p>Найдено товаров: <strong>{visibleProducts.length}</strong></p>
-      <p>Добавлено товаров: <strong>{addedCount}</strong></p>
+    <Stack component="section" spacing={2} aria-labelledby="catalog-title">
+      <Typography id="catalog-title" variant="h4" component="h1">Каталог товаров</Typography>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 0.5, sm: 3 }}>
+        <Typography>Найдено товаров: <strong>{visibleProducts.length}</strong></Typography>
+        <Typography>Добавлено товаров: <strong>{addedCount}</strong></Typography>
+      </Stack>
       <CatalogControls
         searchQuery={searchQuery}
         selectedCategory={selectedCategory}
@@ -98,7 +106,13 @@ function CatalogPage() {
         onSortChange={setSortType}
       />
       <ProductList products={visibleProducts} onAddToCart={handleAddToCart} />
-    </section>
+      <Snackbar
+        open={Boolean(notice)}
+        message={notice}
+        autoHideDuration={4000}
+        onClose={() => setNotice('')}
+      />
+    </Stack>
   );
 }
 

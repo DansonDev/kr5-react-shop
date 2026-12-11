@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, Typography } from '@mui/material';
 import { Link, useParams } from 'react-router-dom';
 import { getProductById } from '../api/productsApi.js';
 
@@ -38,47 +39,57 @@ function ProductDetails({ productId }) {
   }
 
   if (isLoading) {
-    return <p role="status">Загрузка товара…</p>;
+    return (
+      <Stack direction="row" spacing={2} alignItems="center" role="status">
+        <CircularProgress size={24} aria-label="Загрузка товара" />
+        <Typography>Загрузка товара…</Typography>
+      </Stack>
+    );
   }
 
   if (error) {
     return (
-      <section>
-        <h1>Карточка товара</h1>
-        <p role="alert">{error}</p>
-        <p>
-          <button type="button" className="product-card__button" onClick={handleRetry}>
-            Повторить загрузку
-          </button>
-        </p>
-        <Link to="/catalog">Вернуться в каталог</Link>
-      </section>
+      <Stack component="section" spacing={2} alignItems="flex-start">
+        <Typography variant="h4" component="h1">Карточка товара</Typography>
+        <Alert severity="error">{error}</Alert>
+        <Button variant="contained" onClick={handleRetry}>Повторить загрузку</Button>
+        <Button component={Link} to="/catalog">Вернуться в каталог</Button>
+      </Stack>
     );
   }
 
   if (!product) {
     return (
-      <section>
-        <h1>Товар не найден</h1>
-        <Link to="/catalog">Вернуться в каталог</Link>
-      </section>
+      <Stack component="section" spacing={2} alignItems="flex-start">
+        <Typography variant="h4" component="h1">Товар не найден</Typography>
+        <Alert severity="warning">Проверьте адрес товара или вернитесь в каталог.</Alert>
+        <Button component={Link} to="/catalog" variant="outlined">Вернуться в каталог</Button>
+      </Stack>
     );
   }
 
   return (
-    <section className="product-details">
-      <h1>{product.title}</h1>
-      {product.image && (
-        <img src={import.meta.env.BASE_URL + product.image} alt={product.title} />
-      )}
-      <p>{product.description}</p>
-      <p><strong>{product.price.toLocaleString('ru-RU')} руб.</strong></p>
-      <p>Рейтинг: {product.rating}</p>
-      <p className={product.isAvailable ? 'in-stock' : 'out-of-stock'}>
-        {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
-      </p>
-      <Link to="/catalog">Вернуться в каталог</Link>
-    </section>
+    <Paper component="section" variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
+      <Stack spacing={2} alignItems="flex-start">
+        <Typography variant="h4" component="h1">{product.title}</Typography>
+        {product.image && (
+          <Box
+            component="img"
+            src={import.meta.env.BASE_URL + product.image}
+            alt={product.title}
+            sx={{ width: '100%', maxWidth: 480, borderRadius: 1 }}
+          />
+        )}
+        <Typography>{product.description}</Typography>
+        <Typography variant="h6" component="p">{product.price.toLocaleString('ru-RU')} руб.</Typography>
+        <Typography>Рейтинг: {product.rating}</Typography>
+        <Chip
+          label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
+          color={product.isAvailable ? 'success' : 'default'}
+        />
+        <Button component={Link} to="/catalog" variant="outlined">Вернуться в каталог</Button>
+      </Stack>
+    </Paper>
   );
 }
 

@@ -1,12 +1,15 @@
+import { Button, Paper, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 function HomePage() {
   return (
-    <section>
-      <h1>Учебный интернет-магазин</h1>
-      <p>Техника для кухни и дома, наушники и портативные колонки.</p>
-      <Link to="/catalog">Перейти в каталог</Link>
-    </section>
+    <Paper component="section" variant="outlined" sx={{ p: { xs: 2, sm: 4 } }}>
+      <Stack spacing={2} alignItems="flex-start">
+        <Typography variant="h4" component="h1">Учебный интернет-магазин</Typography>
+        <Typography>Техника для кухни и дома, наушники и портативные колонки.</Typography>
+        <Button component={Link} to="/catalog" variant="contained">Перейти в каталог</Button>
+      </Stack>
+    </Paper>
   );
 }
 

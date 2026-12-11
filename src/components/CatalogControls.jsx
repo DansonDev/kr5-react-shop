@@ -1,3 +1,5 @@
+import { Box, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
+
 function CatalogControls({
   searchQuery,
   selectedCategory,
@@ -7,44 +9,51 @@ function CatalogControls({
   onSortChange
 }) {
   return (
-    <section className="catalog-controls" aria-label="Управление каталогом">
-      <div>
-        <label htmlFor="catalog-search">Поиск товара</label>
-        <input
-          id="catalog-search"
-          type="search"
-          placeholder="Введите название"
-          value={searchQuery}
-          onChange={(event) => onSearchChange(event.target.value)}
-        />
-      </div>
-      <div>
-        <label htmlFor="category-filter">Категория</label>
-        <select
+    <Box
+      component="section"
+      aria-label="Управление каталогом"
+      sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}
+    >
+      <TextField
+        id="catalog-search"
+        label="Поиск товара"
+        type="search"
+        placeholder="Введите название"
+        value={searchQuery}
+        onChange={(event) => onSearchChange(event.target.value)}
+        fullWidth
+      />
+      <FormControl fullWidth>
+        <InputLabel id="category-filter-label">Категория</InputLabel>
+        <Select
           id="category-filter"
+          label="Категория"
+          labelId="category-filter-label"
           value={selectedCategory}
           onChange={(event) => onCategoryChange(event.target.value)}
         >
-          <option value="all">Все категории</option>
-          <option value="kitchen">Кухня</option>
-          <option value="home">Дом</option>
-          <option value="electronics">Электроника</option>
-        </select>
-      </div>
-      <div>
-        <label htmlFor="sort-select">Сортировка</label>
-        <select
+          <MenuItem value="all">Все категории</MenuItem>
+          <MenuItem value="kitchen">Кухня</MenuItem>
+          <MenuItem value="home">Дом</MenuItem>
+          <MenuItem value="electronics">Электроника</MenuItem>
+        </Select>
+      </FormControl>
+      <FormControl fullWidth>
+        <InputLabel id="sort-select-label">Сортировка</InputLabel>
+        <Select
           id="sort-select"
+          label="Сортировка"
+          labelId="sort-select-label"
           value={sortType}
           onChange={(event) => onSortChange(event.target.value)}
         >
-          <option value="default">По умолчанию</option>
-          <option value="price-asc">Сначала дешевле</option>
-          <option value="price-desc">Сначала дороже</option>
-          <option value="title-asc">По названию А–Я</option>
-        </select>
-      </div>
-    </section>
+          <MenuItem value="default">По умолчанию</MenuItem>
+          <MenuItem value="price-asc">Сначала дешевле</MenuItem>
+          <MenuItem value="price-desc">Сначала дороже</MenuItem>
+          <MenuItem value="title-asc">По названию А–Я</MenuItem>
+        </Select>
+      </FormControl>
+    </Box>
   );
 }
 
