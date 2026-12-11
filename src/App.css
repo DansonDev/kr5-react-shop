@@ -55,3 +55,42 @@
 .out-of-stock {
   color: #9f1239;
 }
+
+.catalog-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.catalog-controls label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.catalog-controls input,
+.catalog-controls select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+}
+
+.product-card__button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  background: #1e3a8a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.product-card__button:disabled {
+  color: #475569;
+  background: #e2e8f0;
+  cursor: default;
+}
