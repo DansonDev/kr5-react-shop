@@ -40,7 +40,7 @@ function ProductDetails({ productId }) {
 
   if (isLoading) {
     return (
-      <Stack direction="row" spacing={2} alignItems="center" role="status">
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }} role="status">
         <CircularProgress size={24} aria-label="Загрузка товара" />
         <Typography>Загрузка товара…</Typography>
       </Stack>
@@ -49,7 +49,7 @@ function ProductDetails({ productId }) {
 
   if (error) {
     return (
-      <Stack component="section" spacing={2} alignItems="flex-start">
+      <Stack component="section" spacing={2} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="h4" component="h1">Карточка товара</Typography>
         <Alert severity="error">{error}</Alert>
         <Button variant="contained" onClick={handleRetry}>Повторить загрузку</Button>
@@ -60,7 +60,7 @@ function ProductDetails({ productId }) {
 
   if (!product) {
     return (
-      <Stack component="section" spacing={2} alignItems="flex-start">
+      <Stack component="section" spacing={2} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="h4" component="h1">Товар не найден</Typography>
         <Alert severity="warning">Проверьте адрес товара или вернитесь в каталог.</Alert>
         <Button component={Link} to="/catalog" variant="outlined">Вернуться в каталог</Button>
@@ -70,7 +70,7 @@ function ProductDetails({ productId }) {
 
   return (
     <Paper component="section" variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
-      <Stack spacing={2} alignItems="flex-start">
+      <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="h4" component="h1">{product.title}</Typography>
         {product.image && (
           <Box

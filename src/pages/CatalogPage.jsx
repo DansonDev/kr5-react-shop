@@ -73,7 +73,7 @@ function CatalogPage() {
 
   if (isLoading) {
     return (
-      <Stack direction="row" spacing={2} alignItems="center" role="status">
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }} role="status">
         <CircularProgress size={24} aria-label="Загрузка товаров" />
         <Typography>Загрузка товаров…</Typography>
       </Stack>
@@ -82,7 +82,7 @@ function CatalogPage() {
 
   if (error) {
     return (
-      <Stack component="section" spacing={2} alignItems="flex-start">
+      <Stack component="section" spacing={2} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="h4" component="h1">Каталог товаров</Typography>
         <Alert severity="error">{error}</Alert>
         <Button variant="contained" onClick={handleRetry}>Повторить загрузку</Button>
