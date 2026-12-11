@@ -1,4 +1,4 @@
-export const products = [
+[
   {
     "id": 1,
     "title": "Кофемашина Barista Home",
@@ -99,4 +99,4 @@ export const products = [
     "image": "images/product.svg",
     "description": "Весы для приготовления по рецептам."
   }
-];
+]
