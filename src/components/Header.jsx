@@ -11,7 +11,7 @@ const menu = [
 
 function Header({ addedCount }) {
   return (
-    <AppBar position="static" component="header">
+    <AppBar position="static" component="header" color="inherit" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
       <Toolbar sx={{ gap: 1, flexWrap: 'wrap', py: 1 }}>
         <Typography variant="h6" component="p" sx={{ flexGrow: 1 }}>
           React Shop
@@ -26,7 +26,7 @@ function Header({ addedCount }) {
               color="inherit"
               startIcon={to === '/cart' ? <ShoppingCartIcon /> : undefined}
               sx={{
-                '&.active': { color: 'primary.main', backgroundColor: 'common.white' },
+                '&.active': { color: 'primary.main', backgroundColor: 'action.selected' },
                 '&.Mui-focusVisible': { outline: '2px solid currentColor', outlineOffset: '-2px' }
               }}
             >

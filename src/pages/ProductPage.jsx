@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, Typography } from '@mui/material';
 import { Link, useParams } from 'react-router-dom';
 import { getProductById } from '../api/productsApi.js';
+import { categoryNames } from '../utils/productUtils.js';
 
 function ProductDetails({ productId }) {
   const [product, setProduct] = useState(null);
@@ -70,34 +71,33 @@ function ProductDetails({ productId }) {
 
   return (
     <Paper component="section" variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
-      <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-        <Typography variant="h4" component="h1">{product.title}</Typography>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 3 }}>
         {product.image && (
           <Box
             component="img"
             src={import.meta.env.BASE_URL + product.image}
             alt={product.title}
-            sx={{ width: '100%', maxWidth: 480, borderRadius: 1 }}
+            sx={{ width: '100%', maxHeight: 360, objectFit: 'contain', bgcolor: '#f1f3f5', borderRadius: 1 }}
           />
         )}
-        <Typography>{product.description}</Typography>
-        <Typography variant="h6" component="p">{product.price.toLocaleString('ru-RU')} руб.</Typography>
-        <Typography>Рейтинг: {product.rating}</Typography>
-        <Chip
-          label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
-          color={product.isAvailable ? 'success' : 'default'}
-        />
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-          <Button
-            component={Link}
-            to={'/order?topic=' + encodeURIComponent(product.title)}
-            variant="contained"
-          >
-            Оставить заявку
-          </Button>
-          <Button component={Link} to="/catalog" variant="outlined">Вернуться в каталог</Button>
+        <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
+          <Typography variant="h4" component="h1">{product.title}</Typography>
+          <Typography>{product.description}</Typography>
+          <Typography variant="h6" component="p" color="primary">{product.price.toLocaleString('ru-RU')} руб.</Typography>
+          <Typography>Категория: {categoryNames[product.category]}</Typography>
+          <Typography>Рейтинг: {product.rating}</Typography>
+          <Chip
+            label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
+            color={product.isAvailable ? 'success' : 'default'}
+          />
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            <Button component={Link} to={'/order?topic=' + encodeURIComponent(product.title)} variant="contained">
+              Оставить заявку
+            </Button>
+            <Button component={Link} to="/catalog" variant="outlined">Вернуться в каталог</Button>
+          </Stack>
         </Stack>
-      </Stack>
+      </Box>
     </Paper>
   );
 }

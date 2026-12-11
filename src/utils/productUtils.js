@@ -1,6 +1,8 @@
+export const categoryNames = { kitchen: 'Кухня', home: 'Дом', electronics: 'Электроника' };
+
 export function searchProducts(products, query) {
-  const search = query.trim().toLowerCase();
-  return products.filter((product) => product.title.toLowerCase().includes(search));
+  const search = query.trim().toLowerCase().replaceAll('ё', 'е');
+  return products.filter((product) => product.title.toLowerCase().replaceAll('ё', 'е').includes(search));
 }
 
 export function filterProductsByCategory(products, category) {

@@ -6,7 +6,7 @@
     "price": 19990,
     "rating": 4.7,
     "isAvailable": true,
-    "image": "images/product.svg",
+    "image": "images/coffee-machine.webp",
     "description": "Для эспрессо и капучино дома."
   },
   {
@@ -16,7 +16,7 @@
     "price": 4990,
     "rating": 4.5,
     "isAvailable": true,
-    "image": "images/product.svg",
+    "image": "images/kettle.webp",
     "description": "Чайник для быстрого кипячения воды."
   },
   {
@@ -26,7 +26,7 @@
     "price": 24990,
     "rating": 4.8,
     "isAvailable": false,
-    "image": "images/product.svg",
+    "image": "images/vacuum.webp",
     "description": "Уборка пола по расписанию."
   },
   {
@@ -36,7 +36,7 @@
     "price": 2990,
     "rating": 4.4,
     "isAvailable": true,
-    "image": "images/product.svg",
+    "image": "images/lamp.webp",
     "description": "Мягкий свет для рабочего стола."
   },
   {
@@ -46,7 +46,7 @@
     "price": 7990,
     "rating": 4.6,
     "isAvailable": true,
-    "image": "images/product.svg",
+    "image": "images/headphones.webp",
     "description": "Беспроводные наушники для музыки."
   },
   {
@@ -56,7 +56,7 @@
     "price": 5990,
     "rating": 4.3,
     "isAvailable": false,
-    "image": "images/product.svg",
+    "image": "images/speaker.webp",
     "description": "Колонка для дома и поездок."
   },
   {
@@ -66,7 +66,7 @@
     "price": 2790,
     "rating": 4.5,
     "isAvailable": true,
-    "image": "images/product.svg",
+    "image": "images/coffee-grinder.webp",
     "description": "Свежий помол кофейных зёрен."
   },
   {
@@ -76,7 +76,7 @@
     "price": 1990,
     "rating": 4.2,
     "isAvailable": true,
-    "image": "images/product.svg",
+    "image": "images/toaster.webp",
     "description": "Тостер с настройкой поджаривания."
   },
   {
@@ -86,7 +86,7 @@
     "price": 2990,
     "rating": 4.4,
     "isAvailable": false,
-    "image": "images/product.svg",
+    "image": "images/fan.webp",
     "description": "Настольный вентилятор для комнаты."
   },
   {
@@ -96,7 +96,7 @@
     "price": 990,
     "rating": 4.3,
     "isAvailable": true,
-    "image": "images/product.svg",
+    "image": "images/scale.webp",
     "description": "Весы для приготовления по рецептам."
   }
 ]

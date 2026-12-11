@@ -1,7 +1,6 @@
 import { Button, Card, CardActions, CardContent, CardMedia, Chip, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
-
-const categoryNames = { kitchen: 'Кухня', home: 'Дом', electronics: 'Электроника' };
+import { categoryNames } from '../utils/productUtils.js';
 
 function ProductCard({ product, onAddToCart }) {
   const price = product.price.toLocaleString('ru-RU');
@@ -14,7 +13,7 @@ function ProductCard({ product, onAddToCart }) {
           height="160"
           image={import.meta.env.BASE_URL + product.image}
           alt={product.title}
-          sx={{ objectFit: 'contain', bgcolor: '#eef2fa' }}
+          sx={{ objectFit: 'contain', bgcolor: '#f1f3f5' }}
         />
       )}
       <CardContent sx={{ flexGrow: 1 }}>
@@ -28,7 +27,7 @@ function ProductCard({ product, onAddToCart }) {
             color={product.isAvailable ? 'success' : 'default'}
             size="small"
           />
-          <Chip label={'Рейтинг ' + product.rating} size="small" color="secondary" variant="outlined" />
+          <Chip label={'Рейтинг ' + product.rating} size="small" variant="outlined" />
         </Stack>
       </CardContent>
       <CardActions sx={{ flexWrap: 'wrap', gap: 1, p: 2, pt: 0 }} disableSpacing>
