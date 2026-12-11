@@ -12,7 +12,16 @@ function CatalogControls({
     <Box
       component="section"
       aria-label="Управление каталогом"
-      sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+        gap: 2,
+        p: 2,
+        bgcolor: 'background.paper',
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 1
+      }}
     >
       <TextField
         id="catalog-search"
