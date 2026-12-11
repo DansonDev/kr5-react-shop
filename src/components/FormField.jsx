@@ -1,20 +1,21 @@
-function FormField({ label, name, type = 'text', value, error, onChange, placeholder, multiline }) {
-  const fieldProps = {
-    id: 'order-' + name,
-    name,
-    value,
-    onChange,
-    placeholder,
-    'aria-invalid': Boolean(error),
-    'aria-describedby': error ? 'order-' + name + '-error' : undefined
-  };
+import { TextField } from '@mui/material';
 
+function FormField({ label, name, type = 'text', value, error, onChange, placeholder, multiline }) {
   return (
-    <div className="form-field">
-      <label htmlFor={fieldProps.id}>{label}</label>
-      {multiline ? <textarea {...fieldProps} rows="4" /> : <input {...fieldProps} type={type} />}
-      {error && <p id={fieldProps.id + '-error'} className="form-error">{error}</p>}
-    </div>
+    <TextField
+      id={'order-' + name}
+      name={name}
+      label={label}
+      type={type}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      error={Boolean(error)}
+      helperText={error}
+      multiline={multiline}
+      rows={multiline ? 4 : undefined}
+      fullWidth
+    />
   );
 }
 

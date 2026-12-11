@@ -1,11 +1,12 @@
+import { Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 function NotFoundPage() {
   return (
-    <section>
-      <h1>404. Страница не найдена</h1>
-      <Link to="/">Вернуться на главную</Link>
-    </section>
+    <Stack component="section" spacing={2} alignItems="flex-start">
+      <Typography variant="h4" component="h1">404. Страница не найдена</Typography>
+      <Button component={Link} to="/" variant="contained">Вернуться на главную</Button>
+    </Stack>
   );
 }
 
