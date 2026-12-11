@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import CatalogControls from '../components/CatalogControls.jsx';
 import ProductList from '../components/ProductList.jsx';
-import { products } from '../data/products.js';
+import { getProducts } from '../api/productsApi.js';
 import { getPreparedProducts } from '../utils/productUtils.js';
 
 const countKey = 'kr5-react-shop-added-count';
@@ -16,6 +16,10 @@ function readAddedCount() {
 }
 
 function CatalogPage() {
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortType, setSortType] = useState('default');
@@ -30,9 +34,54 @@ function CatalogPage() {
     }
   }, [addedCount]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProducts() {
+      try {
+        const loadedProducts = await getProducts({ signal: controller.signal });
+
+        if (!controller.signal.aborted) {
+          setProducts(loadedProducts);
+          setIsLoading(false);
+        }
+      } catch (requestError) {
+        if (!controller.signal.aborted && requestError.name !== 'AbortError') {
+          setError('Не удалось загрузить товары.');
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadProducts();
+    return () => controller.abort();
+  }, [reloadKey]);
+
+  function handleRetry() {
+    setError('');
+    setIsLoading(true);
+    setReloadKey((key) => key + 1);
+  }
+
   function handleAddToCart(product) {
     setAddedCount((count) => count + 1);
     console.info('Добавлен товар:', product.title);
+  }
+
+  if (isLoading) {
+    return <p role="status">Загрузка товаров…</p>;
+  }
+
+  if (error) {
+    return (
+      <section>
+        <h1>Каталог товаров</h1>
+        <p role="alert">{error}</p>
+        <button type="button" className="product-card__button" onClick={handleRetry}>
+          Повторить загрузку
+        </button>
+      </section>
+    );
   }
 
   return (
